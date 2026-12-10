@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weryfikacja Serwera</title>
+  <title>Server Verification</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #0f1117; color: #fff; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
     .card { background: #1a1d27; padding: 32px; border-radius: 14px; max-width: 420px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
@@ -15,12 +15,12 @@
 </head>
 <body>
   <div class="card">
-    <h1>🛡️ Weryfikacja</h1>
-    <p>Kliknij przycisk poniżej, aby zweryfikować konto przez Discord i odblokować dostęp do serwera.</p>
-    <a id="verifyBtn" class="btn" href="#">Zweryfikuj przez Discord</a>
+    <h1>🛡️ Verification</h1>
+    <p>Click the button below to verify your account with Discord and unlock server access.</p>
+    <a id="verifyBtn" class="btn" href="#">Verify with Discord</a>
   </div>
   <script>
-    const BACKEND_URL = "https://TWOJ_WORKER_URL.workers.dev";
+    const BACKEND_URL = "https://cblox.elowinagg.workers.dev";
     const params = new URLSearchParams(window.location.search);
     const uid = params.get("uid") || "";
     const state = params.get("state") || "";
@@ -29,3 +29,4 @@
   </script>
 </body>
 </html>
+
