@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weryfikacja Serwera</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f1117; color: #fff; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+    .card { background: #1a1d27; padding: 32px; border-radius: 14px; max-width: 420px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    h1 { margin-top: 0; font-size: 24px; }
+    p { color: #b5bac1; font-size: 14px; line-height: 1.5; }
+    .btn { display: inline-block; margin-top: 20px; padding: 12px 24px; background: #5865F2; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+    .btn:hover { background: #4752C4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🛡️ Weryfikacja</h1>
+    <p>Kliknij przycisk poniżej, aby zweryfikować konto przez Discord i odblokować dostęp do serwera.</p>
+    <a id="verifyBtn" class="btn" href="#">Zweryfikuj przez Discord</a>
+  </div>
+  <script>
+    const BACKEND_URL = "https://TWOJ_WORKER_URL.workers.dev";
+    const params = new URLSearchParams(window.location.search);
+    const uid = params.get("uid") || "";
+    const state = params.get("state") || "";
+    document.getElementById("verifyBtn").href =
+      `${BACKEND_URL}/auth?uid=${encodeURIComponent(uid)}&state=${encodeURIComponent(state)}`;
+  </script>
+</body>
+</html>
