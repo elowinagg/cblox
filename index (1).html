@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cblox — Verification</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: rgba(22, 27, 38, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(88, 101, 242, 0.18), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.4s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .icon-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      background: rgba(88, 101, 242, 0.15);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+    }
+
+    .icon-wrap.success {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .icon-wrap.error {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn.success {
+      background: var(--success);
+    }
+
+    .btn.success:hover {
+      background: #16a34a;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Pre-verification screen -->
+  <div id="view-verify" class="card">
+    <div class="icon-wrap">🛡️</div>
+    <h1>Account Verification</h1>
+    <p>Click the button below to verify your Discord account and unlock access to the server and rewards.</p>
+    <a id="verify-btn" href="https://cblox.elowinagg.workers.dev/auth" class="btn">
+      Verify with Discord
+    </a>
+    <div class="badge">Secure OAuth2 authorization</div>
+  </div>
+
+  <!-- Post-verification success screen -->
+  <div id="view-success" class="card hidden">
+    <div class="icon-wrap success">✅</div>
+    <h1>Verification Complete!</h1>
+    <p>Your account has been successfully verified and your server role has been assigned. You can now close this tab and return to Discord.</p>
+    <a href="discord://" class="btn success">Return to Discord</a>
+    <div class="badge">You can close this window</div>
+  </div>
+
+  <!-- Error screen -->
+  <div id="view-error" class="card hidden">
+    <div class="icon-wrap error">⚠️</div>
+    <h1>Verification Failed</h1>
+    <p id="error-text">The link expired or authorization was cancelled. Please try again.</p>
+    <a id="retry-btn" href="https://cblox.elowinagg.workers.dev/auth" class="btn">Try Again</a>
+  </div>
+
+  <script>
+    const WORKER_AUTH_URL = "https://cblox.elowinagg.workers.dev/auth";
+    const params = new URLSearchParams(window.location.search);
+    const verified = params.get("verified") === "1" || params.get("status") === "success";
+    const error = params.get("error");
+
+    const viewVerify = document.getElementById("view-verify");
+    const viewSuccess = document.getElementById("view-success");
+    const viewError = document.getElementById("view-error");
+
+    if (verified) {
+      viewVerify.classList.add("hidden");
+      viewSuccess.classList.remove("hidden");
+    } else if (error) {
+      viewVerify.classList.add("hidden");
+      viewError.classList.remove("hidden");
+      document.getElementById("error-text").textContent = decodeURIComponent(error);
+    } else {
+      const workerUrl = new URL(WORKER_AUTH_URL);
+      if (params.get("uid")) workerUrl.searchParams.set("uid", params.get("uid"));
+      if (params.get("state")) workerUrl.searchParams.set("state", params.get("state"));
+      document.getElementById("verify-btn").href = workerUrl.toString();
+    }
+  </script>
+</body>
+</html>
